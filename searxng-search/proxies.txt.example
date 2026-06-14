@@ -1,0 +1,6 @@
+# One proxy per line
+# Format: http://username:password@ip:port
+#
+# Example:
+# http://myuser:mypass@192.168.1.100:12323
+# http://user2:pass2@10.0.0.50:8080

@@ -1,0 +1,15 @@
+{
+  "name": "website-crawler",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "High-throughput website content crawler with dual-tier architecture (TLS impersonation + browser pool)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "camoufox-js": "^0.1.0",
+    "cheerio": "^1.0.0",
+    "tlsclientwrapper": "^1.0.0"
+  }
+}
