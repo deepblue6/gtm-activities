@@ -1,0 +1,15 @@
+# Put your target websites here, one per line
+# These are the company websites you want to scrape content from
+#
+# Examples:
+# https://stripe.com
+# https://notion.so
+# https://linear.app
+# https://posthog.com
+# https://vercel.com
+#
+# Tips:
+# - Include https:// (or it will be added automatically)
+# - One URL per line
+# - Lines starting with # are ignored
+# - You can paste hundreds of URLs here

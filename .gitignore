@@ -1,6 +1,8 @@
 node_modules/
 .cache/
 proxies.txt
+websites.txt
+queries.txt
 results.json
 *.log
 /tmp/

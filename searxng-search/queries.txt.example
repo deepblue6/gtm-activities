@@ -1,0 +1,19 @@
+# Put your search queries here, one per line
+# These are Google searches that will run through SearXNG
+#
+# Examples for finding prospects:
+# "VP of Sales" AND "SaaS" site:linkedin.com
+# "Head of Growth" "Series A" site:linkedin.com/in
+# "CEO" "fintech" "San Francisco"
+# "marketing director" "ecommerce" "hiring"
+#
+# Examples for company research:
+# site:techcrunch.com "raised" "Series B" 2024
+# "competitor to Salesforce" "small business"
+# "best CRM for startups" review
+#
+# Tips:
+# - Use Google search operators (site:, "exact match", AND, OR)
+# - One query per line
+# - Lines starting with # are ignored
+# - Results are cached for 1 hour so re-runs are instant

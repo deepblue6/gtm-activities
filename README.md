@@ -70,24 +70,50 @@ You should see:
 [website-crawl] Listening on port 9004 with 30 proxies, 32 tls threads, 15 warm browsers
 ```
 
-### Use it
+### Scrape a list of websites (most common use case)
 
-Send a POST request to scrape any site:
+1. Create your list of target websites:
+```bash
+cp websites.txt.example websites.txt
+```
+
+2. Open `websites.txt` and paste your prospect/company URLs:
+```
+https://stripe.com
+https://notion.so
+https://linear.app
+https://posthog.com
+https://vercel.com
+```
+
+3. Run the bulk scraper (in a separate terminal — keep `server.js` running):
+```bash
+node crawl-list.js
+```
+
+Output:
+```
+Loaded 5 websites from websites.txt
+Concurrency: 10 | Server: http://localhost:9004
+
+  [1/5] https://stripe.com — 1847 chars
+  [2/5] https://notion.so — 1203 chars
+  [3/5] https://linear.app — 956 chars
+  ...
+
+Done! 5/5 scraped successfully
+Results saved to results.json
+```
+
+4. Open `results.json` — each entry has the website's extracted text content ready for enrichment, ICP scoring, personalization, etc.
+
+### Single URL (for testing)
 
 ```bash
 curl -X POST http://localhost:9004/scrape-website \
   -H "Content-Type: application/json" \
   -H "x-api-key: changeme" \
   -d '{"url": "https://example.com"}'
-```
-
-You'll get back:
-```json
-{
-  "content": "the extracted page text...",
-  "domain": "example.com",
-  "method": "tls-client"
-}
 ```
 
 ### Optional: Set a custom API key
@@ -142,13 +168,48 @@ This starts a Docker container, injects your proxies, and tests it. You should s
 SearXNG is running with proxies!
 ```
 
-### Use it
+### Run a list of search queries (most common use case)
+
+1. Create your query list:
+```bash
+cp queries.txt.example queries.txt
+```
+
+2. Open `queries.txt` and add your search queries (one per line):
+```
+"VP of Sales" AND "SaaS" site:linkedin.com
+"Head of Growth" "Series A" site:linkedin.com/in
+site:techcrunch.com "raised" "Series B" 2024
+"CEO" "fintech" "San Francisco"
+"marketing director" "ecommerce" "hiring"
+```
+
+3. Run the bulk searcher:
+```bash
+python3 search-list.py
+```
+
+Output:
+```
+Loaded 5 queries from queries.txt
+
+  [1/5] "VP of Sales" AND "SaaS" site:linkedin... -> 10 results (LIVE)
+  [2/5] "Head of Growth" "Series A" site:linke... -> 8 results (LIVE)
+  ...
+
+Done! 43 total results from 5 queries
+Saved to results.json
+```
+
+4. Open `results.json` — each query's results include title, link, and snippet. Use for prospect discovery, competitor research, lead sourcing, etc.
+
+### Single query (for testing)
 
 ```bash
 python3 search.py
 ```
 
-Type your query and get Google results. Or use it in your own code:
+Type your query interactively, or use in your own scripts:
 
 ```python
 from search import search
