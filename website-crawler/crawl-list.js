@@ -45,7 +45,29 @@ if (urls.length === 0) {
 console.log(`\nLoaded ${urls.length} websites from websites.txt`);
 console.log(`Concurrency: ${CONCURRENCY} | Server: ${SERVER}\n`);
 
-// ── Scrape one URL ────────────────────────────────��─────────────────────────
+// ── Check server is running ─────────────────────────────────────────────────
+async function checkServer() {
+  try {
+    await fetch(`${SERVER}/scrape-website`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-api-key": API_KEY },
+      body: JSON.stringify({ url: "https://example.com" }),
+    });
+    return true;
+  } catch (e) {
+    if (e.cause?.code === "ECONNREFUSED" || e.message?.includes("ECONNREFUSED")) {
+      console.error(`\nERROR: The crawler server is not running!\n`);
+      console.error(`You need to start it first. Open a new terminal tab and run:\n`);
+      console.error(`    cd website-crawler`);
+      console.error(`    node server.js\n`);
+      console.error(`Then come back to this terminal and run this script again.\n`);
+      process.exit(1);
+    }
+    return true; // other errors are fine, server is reachable
+  }
+}
+
+// ── Scrape one URL ──────────────────────────────────────────────────────────
 async function scrapeOne(url, retries = 0) {
   try {
     const res = await fetch(`${SERVER}/scrape-website`, {
@@ -93,4 +115,4 @@ async function run() {
   console.log(`Results saved to ${OUTPUT_FILE}\n`);
 }
 
-run().catch(console.error);
+checkServer().then(() => run()).catch(console.error);

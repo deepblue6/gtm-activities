@@ -30,7 +30,24 @@ You need these installed on your machine:
 
 Extracts text content from any website. Handles Cloudflare, JS-rendered pages, everything.
 
-### Setup (5 minutes)
+### Quick start
+
+```bash
+cd website-crawler
+cp proxies.txt.example proxies.txt        # then paste your proxies in this file
+cp websites.txt.example websites.txt      # then paste your target URLs in this file
+bash start.sh                             # installs everything + starts the server
+```
+
+Then in a **second terminal tab**:
+```bash
+cd website-crawler
+node crawl-list.js                        # scrapes all URLs, saves to results.json
+```
+
+That's it. Open `results.json` for your scraped content.
+
+### Detailed setup (if start.sh doesn't work)
 
 ```bash
 # Go into the folder
@@ -130,7 +147,19 @@ Then use that key in the `x-api-key` header.
 
 Run unlimited Google searches through a self-hosted search engine with proxy rotation.
 
-### Setup (3 minutes)
+### Quick start
+
+```bash
+cd searxng-search
+cp proxies.txt.example proxies.txt        # then paste your proxies in this file
+cp queries.txt.example queries.txt        # then paste your search queries in this file
+bash start.sh                             # installs deps, starts Docker, configures everything
+python3 search-list.py                    # runs all queries, saves to results.json
+```
+
+That's it. Open `results.json` for your search results.
+
+### Detailed setup (if start.sh doesn't work)
 
 Make sure Docker Desktop is **open and running** first.
 
@@ -139,7 +168,7 @@ Make sure Docker Desktop is **open and running** first.
 cd searxng-search
 
 # Install the Python HTTP library
-pip install httpx
+pip3 install httpx
 
 # Create your proxy file
 cp proxies.txt.example proxies.txt
